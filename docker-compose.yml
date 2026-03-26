@@ -1,0 +1,27 @@
+# Variable substitution uses your shell environment.
+# Recommended: `docker compose --env-file .env.production up --build app`
+# Or use `scripts/run-with-docker-postgres.sh`, which sources `.env.production` and starts app container.
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: ssh-orchestrator-app:local
+    container_name: ssh-orchestrator-app
+    restart: unless-stopped
+    environment:
+      ORCHESTRATOR_DB_URL: ${ORCHESTRATOR_DB_URL}
+      ORCHESTRATOR_DB_USER: ${ORCHESTRATOR_DB_USER}
+      ORCHESTRATOR_DB_PASSWORD: ${ORCHESTRATOR_DB_PASSWORD}
+      ORCHESTRATOR_JWT_SECRET: ${ORCHESTRATOR_JWT_SECRET}
+      ORCHESTRATOR_JWT_AUDIENCE: ${ORCHESTRATOR_JWT_AUDIENCE}
+      ORCHESTRATOR_JWT_ISSUER: ${ORCHESTRATOR_JWT_ISSUER}
+      ORCHESTRATOR_JWT_VALIDITY_MS: ${ORCHESTRATOR_JWT_VALIDITY_MS}
+      ORCHESTRATOR_ADMIN_USER: ${ORCHESTRATOR_ADMIN_USER}
+      ORCHESTRATOR_ADMIN_PASSWORD: ${ORCHESTRATOR_ADMIN_PASSWORD}
+      ORCHESTRATOR_ENCRYPTION_KEY: ${ORCHESTRATOR_ENCRYPTION_KEY}
+      ORCHESTRATOR_DISABLE_HEALTH_WORKER: ${ORCHESTRATOR_DISABLE_HEALTH_WORKER}
+      ORCHESTRATOR_HEALTH_INTERVAL_MS: ${ORCHESTRATOR_HEALTH_INTERVAL_MS}
+    ports:
+      - "8080:8080"

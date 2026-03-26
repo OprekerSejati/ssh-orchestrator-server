@@ -1,0 +1,248 @@
+{
+  "info": {
+    "_postman_id": "c09ba1e5-0163-463a-a439-2208594ece9f",
+    "name": "SSH Orchestrator API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Collection for Centralized SSH Session Orchestrator API."
+  },
+  "item": [
+    {
+      "name": "Root Health",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/"
+      },
+      "response": []
+    },
+    {
+      "name": "Auth - Login",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('status is 200', function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "const data = pm.response.json();",
+              "pm.environment.set('jwt', data.accessToken);",
+              "pm.environment.set('tokenType', data.tokenType || 'Bearer');"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"username\": \"{{adminUser}}\",\n  \"password\": \"{{adminPassword}}\"\n}"
+        },
+        "url": "{{baseUrl}}/auth/login"
+      },
+      "response": []
+    },
+    {
+      "name": "Servers - List",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{jwt}}"
+          }
+        ],
+        "url": "{{baseUrl}}/servers"
+      },
+      "response": []
+    },
+    {
+      "name": "Servers - Create",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('status is 201', function () {",
+              "    pm.response.to.have.status(201);",
+              "});",
+              "const data = pm.response.json();",
+              "pm.environment.set('serverId', data.id);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{jwt}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"label\": \"{{serverLabel}}\",\n  \"ipAddress\": \"{{serverIp}}\",\n  \"port\": {{serverPort}},\n  \"username\": \"{{serverUsername}}\",\n  \"password\": \"{{serverPassword}}\",\n  \"sshKeyPath\": {{serverSshKeyPathJson}}\n}"
+        },
+        "url": "{{baseUrl}}/servers"
+      },
+      "response": []
+    },
+    {
+      "name": "Servers - Get By ID",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{jwt}}"
+          }
+        ],
+        "url": "{{baseUrl}}/servers/{{serverId}}"
+      },
+      "response": []
+    },
+    {
+      "name": "Servers - Update",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{jwt}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"label\": \"{{serverLabelUpdated}}\"\n}"
+        },
+        "url": "{{baseUrl}}/servers/{{serverId}}"
+      },
+      "response": []
+    },
+    {
+      "name": "Servers - Health",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{jwt}}"
+          }
+        ],
+        "url": "{{baseUrl}}/servers/{{serverId}}/health"
+      },
+      "response": []
+    },
+    {
+      "name": "Servers - Execute Command",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{jwt}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"command\": \"{{execCommand}}\"\n}"
+        },
+        "url": "{{baseUrl}}/servers/{{serverId}}/execute"
+      },
+      "response": []
+    },
+    {
+      "name": "Servers - Delete",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{jwt}}"
+          }
+        ],
+        "url": "{{baseUrl}}/servers/{{serverId}}"
+      },
+      "response": []
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://127.0.0.1:8080"
+    },
+    {
+      "key": "adminUser",
+      "value": "admin"
+    },
+    {
+      "key": "adminPassword",
+      "value": "replace-me-strong-password"
+    },
+    {
+      "key": "jwt",
+      "value": ""
+    },
+    {
+      "key": "tokenType",
+      "value": "Bearer"
+    },
+    {
+      "key": "serverId",
+      "value": ""
+    },
+    {
+      "key": "serverLabel",
+      "value": "demo-server"
+    },
+    {
+      "key": "serverLabelUpdated",
+      "value": "demo-server-updated"
+    },
+    {
+      "key": "serverIp",
+      "value": "127.0.0.1"
+    },
+    {
+      "key": "serverPort",
+      "value": "22"
+    },
+    {
+      "key": "serverUsername",
+      "value": "root"
+    },
+    {
+      "key": "serverPassword",
+      "value": ""
+    },
+    {
+      "key": "serverSshKeyPathJson",
+      "value": "null"
+    },
+    {
+      "key": "execCommand",
+      "value": "uptime"
+    }
+  ]
+}
